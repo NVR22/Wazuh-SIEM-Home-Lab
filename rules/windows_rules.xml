@@ -1,0 +1,25 @@
+ <!-- Windows Detection Rules -->
+
+ <group name="local,syslog,sshd,">
+
+  <!-- Suspicious PowerShell Activity -->
+  <rule id="100003" level="12">
+    <if_group>powershell</if_group>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(downloadstring|downloadfile|invoke-expression|iex\s|-enc\s|-encodedcommand|bypass|hidden|frombase64string)</field>
+    <description>Suspicious PowerShell activity: DownloadString detected</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>suspicious_powershell,</group>
+  </rule>
+
+  <!-- Windows Registry Persistence Detection -->
+  <rule id="100004" level="12">
+    <if_sid>752</if_sid>
+    <description>Windows Persistence: Registry Run Key Modified</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>windows,persistence,registry_modification,</group>
+  </rule>
+ </group>

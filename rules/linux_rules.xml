@@ -1,0 +1,25 @@
+ <!-- Linux Detection Rules -->
+
+ <group name="local,syslog,sshd,">
+
+  <!-- SSH Brute Force Detection -->
+  <rule id="100001" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>SSH brute force: 5 failed attempts from one IP in 120 seconds</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <!-- User Creation Detection -->
+  <rule id="100002" level="10">
+    <if_sid>5902</if_sid>
+    <description>Created new user</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>persistence,</group>
+  </rule>
+ </group>
